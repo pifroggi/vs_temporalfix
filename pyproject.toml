@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vs_temporalfix"
-version = "2.4.1"
+version = "2.4.2"
 description = "Add Temporal Coherence to Single Image AI Upscales in VapourSynth."
 readme = "README.md"
 requires-python = ">=3.12"
