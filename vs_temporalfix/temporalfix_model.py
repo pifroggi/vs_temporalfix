@@ -350,7 +350,7 @@ def _build_engine_python(onnx_path, engine_path, engine_w, engine_h, gpu_id, trt
         network = builder.create_network()
         config  = builder.create_builder_config()
         parser  = trt.OnnxParser(network, logger)
-        if not parser.parse_from_file(str(onnx_path)):
+        if not parser.parse(Path(onnx_path).read_bytes()):
             errors = "\n".join(f"  {parser.get_error(i)}" for i in range(parser.num_errors))
             raise RuntimeError(f"vs_temporalfix: Internal Error: TensorRT failed while parsing the ONNX model.\n{errors}")
         
